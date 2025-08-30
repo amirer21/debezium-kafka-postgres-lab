@@ -1,0 +1,31 @@
+{
+  "name": "src-postgres-b",
+  "config": {
+    "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+    "tasks.max": "1",
+
+    "topic.prefix": "pgb",
+    "database.hostname": "postgres_b",
+    "database.port": "5432",
+    "database.user": "postgres",
+    "database.password": "postgres",
+    "database.dbname": "source_db",
+
+    "slot.name": "debezium_slot",
+    "publication.autocreate.mode": "filtered",
+
+    "schema.include.list": "public",
+    "table.include.list": "public.customers",
+
+    "tombstones.on.delete": "false",
+    "plugin.name": "pgoutput",
+
+    "snapshot.mode": "initial",
+    "decimal.handling.mode": "string",
+
+    "transforms": "unwrap",
+    "transforms.unwrap.type": "io.debezium.transforms.ExtractNewRecordState",
+    "transforms.unwrap.drop.tombstones": "false",
+    "transforms.unwrap.delete.handling.mode": "rewrite"
+  }
+}
